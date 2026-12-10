@@ -33,4 +33,18 @@ public class ProductionController {
         model.addAttribute("models", productionModels);
         return "production-detail";
     }
+
+    @GetMapping("/production-detail/{id}")
+    public String productionDetailV2(
+            @PathVariable("id") Integer id,
+            Model model) {
+        List<ProductionModel> productionModels = productService.getProduction();
+        model.addAttribute("models", productionModels);
+        return "production-detail";
+    }
+
+    @PostMapping("/production")
+    public ResponseEntity<ProductionModel> add(@RequestBody ProductionModel productionModel) {
+        return ResponseEntity.ok(ResponseEntity)
+    }
 }

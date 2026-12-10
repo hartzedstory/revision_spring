@@ -19,6 +19,7 @@ public class HomeController {
     public String home(Model model) {
         List<ProductionModel> productionModels =productionService.getProduction();
         model.addAttribute("productionModels", productionModels);
+        
         return "home";
     }
 }
