@@ -1,9 +1,13 @@
 package vn.com.antino.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import vn.com.antino.model.ProductionModel;
 import vn.com.antino.service.ProductService;
@@ -30,7 +34,8 @@ public class ProductionController {
             @RequestParam("id") Integer id,
             Model model) {
         List<ProductionModel> productionModels = productService.getProduction();
-        model.addAttribute("models", productionModels);
+        ProductionModel productionDetail = productService.findById(id);
+        model.addAttribute("prodDetail", productionDetail);
         return "production-detail";
     }
 

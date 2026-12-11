@@ -6,4 +6,6 @@ import java.util.List;
 
 public interface ProductionDao {
     public List<ProductionModel> getProduction();
+    
+    public ProductionModel findById(Integer id);
 }

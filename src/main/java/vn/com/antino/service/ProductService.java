@@ -8,5 +8,5 @@ public interface ProductService {
 
     public List<ProductionModel> getProduction();
 
-    ProductionModel 
+    ProductionModel findById(int id);
 }

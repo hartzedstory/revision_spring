@@ -20,4 +20,10 @@ public class ProductServiceImpl implements ProductService {
     public List<ProductionModel> getProduction() {
         return productionDao.getProduction();
     }
+
+    @Override
+    public ProductionModel findById(int id) {
+        // TODO Auto-generated method stub
+        return productionDao.findById(id);
+    }
 }
